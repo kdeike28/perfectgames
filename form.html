@@ -20,30 +20,26 @@ html,body{margin:0;padding:0;background:#fff;font-family:Arial,Helvetica,sans-se
 .guests{left:21.3%;top:67.3%;width:57.4%;height:4.4%;background-color:#fff}
 .submit{position:absolute;left:42.8%;top:73.6%;width:14.5%;height:5.2%;border:0;border-radius:999px;background:transparent;color:transparent;cursor:pointer}
 .submit:focus-visible{outline:3px solid #171717;outline-offset:2px}
-.nav-link{position:absolute;top:5.4%;height:4.1%;border-radius:999px;z-index:3}
+.nav-link{position:absolute;top:5.4%;height:4.1%;z-index:10;display:flex;align-items:center;justify-content:center;background:transparent;color:#171717;font-family:Arial,Helvetica,sans-serif;font-size:clamp(10px,.9vw,14px);font-weight:700;line-height:1;text-decoration:none;border:0;padding:0;margin:0;white-space:nowrap}
 .home{left:41.2%;width:5.8%}
 .ads{left:47.4%;width:4.5%}
 .form{left:52.2%;width:5.9%}
-.email-tab{left:58.2%;width:5.2%;background:transparent;border:0;outline:0;box-shadow:none}
-.email-tab:hover,.email-tab:focus-visible{background:transparent;outline:2px solid rgba(0,0,0,.35);outline-offset:1px}
-.hide-community{position:absolute;left:78.5%;top:5.4%;width:7%;height:4.1%;background:#d6d7d6;z-index:4;pointer-events:none}\n.email-label{left:61.5%;width:7%;display:flex;align-items:center;justify-content:center;background:transparent;color:#171717;font-family:Arial,Helvetica,sans-serif;font-size:clamp(10px,.9vw,14px);font-weight:700;line-height:1;text-decoration:none;z-index:10;border:0;padding:0;margin:0}
-
+.email-label{left:61.5%;width:7%}
+.nav-link:hover,.nav-link:focus-visible{background:transparent;outline:2px solid rgba(0,0,0,.35);outline-offset:1px}
 .book-link{position:absolute;right:1.1%;top:4.7%;width:10%;height:5.4%;border-radius:999px}
 .brand-link{position:absolute;left:1.5%;top:1.5%;width:27.5%;height:11%}
 .status{position:absolute;left:50%;top:82%;transform:translateX(-50%);font-size:12px;color:#171717;background:#fff;padding:4px 8px;border-radius:4px;display:none;line-height:normal}
-@media(max-width:600px){.field{font-size:10px;padding:0 5px}.status{font-size:10px}.email-tab{outline-width:1px}}
+@media(max-width:600px){.field{font-size:10px;padding:0 5px}.status{font-size:10px}.nav-link{font-size:clamp(9px,1.8vw,12px)}}
 </style>
 </head>
 <body>
 <main class="mockup" aria-label="Perfect Games booking form">
 <img src="Perfect%20Games%20Booking%20Form%20Mockup.png" alt="Perfect Games booking form design with bowling and arcade graphics">
 <a class="brand-link" href="index.html" aria-label="Perfect Games home"></a>
-<a class="nav-link home" href="index.html" aria-label="Home"></a>
-<a class="nav-link ads" href="ads.html" aria-label="Ads"></a>
-<a class="nav-link form" href="form.html" aria-label="Form"></a>
-<div class="hide-community" aria-hidden="true"></div>
+<a class="nav-link home" href="index.html" aria-label="Home">Home</a>
+<a class="nav-link ads" href="ads.html" aria-label="Ads">Ads</a>
+<a class="nav-link form" href="form.html" aria-label="Form">Form</a>
 <a class="nav-link email-label" href="email.html" aria-label="Email">Email</a>
-
 <a class="book-link" href="#name" aria-label="Book now"></a>
 <form id="bookingForm" onsubmit="event.preventDefault(); const status=document.getElementById('status'); status.style.display='block'; status.textContent='Your details are filled in, but this page is not connected to a reservation system yet.';">
 <input class="field name" id="name" name="name" aria-label="Name" type="text" placeholder="Enter your name" autocomplete="name" required>
