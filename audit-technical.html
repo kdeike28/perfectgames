@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PerfectGames | Technical / Performance</title>
+  <style>
+    :root {
+      --bg: #e7e7e7; --panel: #ffffff; --ink: #111111; --muted: #4d4d4d;
+      --line: #d4d4d4; --accent: #d71920; --accent-dark: #a60d15;
+      --accent-soft: #f6dfe0; --shadow: 0 18px 42px rgba(17,17,17,.08);
+      --gap: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: linear-gradient(180deg, #dadada 0%, var(--bg) 100%);
+      color: var(--ink); font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { max-width: 1280px; margin: 28px auto; background: var(--panel); border: 3px solid var(--ink); box-shadow: var(--shadow); }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 20px 32px; border-bottom: 3px solid var(--ink); background: #f7f7f7;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .logo-mark {
+      width: 54px; height: 54px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white; font-weight: 800; border: 3px solid var(--ink); border-radius: 12px;
+    }
+    .brand-name { font-size: clamp(1.6rem, 2vw, 2.3rem); font-weight: 800; letter-spacing: -.06em; }
+    .nav { display: flex; align-items: center; gap: 28px; font-weight: 700; flex-wrap: wrap; }
+    .nav a { position: relative; color: var(--ink); }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; bottom: -6px; width: 100%; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+    }
+    .nav a:hover::after { transform: scaleX(1); }
+    .top-action { padding: 12px 18px; border: 3px solid var(--ink); background: var(--ink); color: white; font-weight: 700; }
+    .ads-intro {
+      padding: 34px 32px 24px; border-bottom: 3px solid var(--ink);
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #fff 100%);
+    }
+    .eyebrow {
+      display: inline-block; margin-bottom: 14px; padding: 8px 12px; background: #111; color: white;
+      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(2.3rem, 4vw, 3.8rem); line-height: .98; letter-spacing: -.07em; }
+    .lead { margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
+    .ads-content { padding: 32px; background: #fff; overflow-x: auto; }
+    .ad-layout { width: max-content; max-width: 100%; margin: 0 auto; }
+    .banner-row { display: flex; justify-content: center; margin-bottom: 16px; }
+    .banner-image { display: block; width: 728px; height: 90px; object-fit: fill; }
+    .columns { display: grid; grid-template-columns: 160px 336px 300px; gap: var(--gap); align-items: start; }
+    .middle-column { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 20px; padding-top: 350px; }
+    .campaign-title { font-size: 17px; font-weight: 800; line-height: 1.2; text-align: center; margin-bottom: 10px; color: #d71920; }
+    .campaign-placeholder { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 300px; height: 350px; display: flex; align-items: flex-start; justify-content: center; padding: 12px; margin: 0; border: 5px solid #111; background: #f7f7f7; color: #111; font-size: 14px; font-weight: 400; line-height: 1.3; text-align: left; overflow: auto; }
+    .ad-slot {
+      position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      flex: none; background: #e56568; color: #fff; text-align: center; font-size: 32px;
+      font-weight: 400; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,.12); isolation: isolate;
+    }
+    .ad-slot::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(35deg, transparent 0 48%, rgba(165,65,69,.34) 48.2% 100%);
+    }
+    .ad-slot::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(115deg, rgba(177,70,73,.25), transparent 55%);
+    }
+    .medium-rectangle { width: 300px; height: 250px; }
+    .medium-rectangle-image { display: block; width: 300px; height: 250px; object-fit: fill; }
+    .skyscraper { width: 160px; height: 600px; padding: 0; background: #dedede; }
+    .skyscraper-image { display: block; width: 160px; height: 600px; object-fit: fill; }
+    .wide-skyscraper { width: 300px; height: 600px; padding: 0; background: #dedede; }
+    .wide-skyscraper-image { display: block; width: 300px; height: 600px; object-fit: fill; }
+    footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 22px 32px; border-top: 3px solid var(--ink); background: #111; color: white; flex-wrap: wrap;
+    }
+    .footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-weight: 700; }
+    @media (max-width: 940px) {
+      .topbar { flex-wrap: wrap; justify-content: center; }
+      .ads-content { padding: 24px 16px; }
+      .ad-layout { margin: 0; }
+    }
+    @media (max-width: 560px) {
+      .page { margin: 14px; }
+      .topbar, .ads-intro, footer { padding-left: 18px; padding-right: 18px; }
+      .nav { justify-content: center; gap: 18px; }
+      .ads-content { padding: 20px 12px; }
+      .ad-slot { font-size: 26px; }
+    }
+  .audit-body{max-width:1120px;margin:auto;line-height:1.65}.audit-body h2{font-size:1.8rem;line-height:1.2;margin:0 0 14px}.audit-body h3{color:var(--accent-dark);margin:0 0 12px}.audit-panel{border:3px solid var(--ink);padding:24px;margin:0 0 24px;background:#fafafa}.audit-panel p{margin:0 0 14px}.audit-panel p:last-child{margin-bottom:0}.audit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}.audit-card{border:3px solid var(--ink);padding:22px;display:flex;flex-direction:column;background:#f7f7f7}.audit-card p{flex:1}.audit-button{display:block;background:var(--accent);color:white;font-weight:700;padding:10px;text-align:center}.audit-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}.audit-links a{border:2px solid #111;padding:8px 12px;font-weight:700}.audit-links a:hover,.audit-card:hover{border-color:var(--accent)}.audit-stat{font-size:2rem;font-weight:800;color:var(--accent-dark);display:block}.audit-body li{margin-bottom:14px}.nav a[aria-current=page]::after{transform:scaleX(1)}@media(max-width:760px){.audit-grid{grid-template-columns:1fr}.audit-panel{padding:18px}}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="PerfectGames home">
+        <div class="logo-mark">PG</div>
+        <div class="brand-name">PerfectGames</div>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="audit.html" aria-current="page">Audit</a>
+        <a href="ads.html">Ads</a>
+        <a href="form.html">Form</a>
+        <a href="email.html">Email</a>
+        
+        
+      </nav>
+      <a class="top-action" href="form.html">Book Now</a>
+    </header>
+
+    <section class="ads-intro">
+      <div class="eyebrow">PerfectGames Website Audit</div>
+      <h1>Technical / Performance</h1>
+      <p class="lead"></p>
+    </section>
+
+    <main class="ads-content audit-body"><nav class="audit-links" aria-label="Audit categories"><a href="audit.html">Audit Overview</a><a href="audit-technical.html">Technical / Performance</a><a href="audit-ui-ux.html">UI / UX</a><a href="audit-seo.html">SEO</a></nav><div class="audit-grid"><div class="audit-card"><span class="audit-stat">1,469 KiB</span>Homepage image-delivery savings</div><div class="audit-card"><span class="audit-stat">1,632 KiB</span>Arcade image-delivery savings</div><div class="audit-card"><span class="audit-stat">1.8 seconds</span>Potential mobile savings</div></div><section class="audit-panel"><h2>Website Security</h2><p>First, the website should switch from HTTP to HTTPS across all four audited pages to remove the browser’s “Not secure” warning, build customer trust, and support SEO best practices.</p></section><section class="audit-panel"><h2>Image Optimization</h2><p>Second, the homepage, Party Planning page, and Arcade page should optimize oversized images, particularly the “Best of Story County” image, by resizing and compressing files and using more efficient formats such as WebP. The audits estimated potential image-delivery savings of 1,469 KiB on the homepage and 1,632 KiB on the Arcade page, which could improve loading speed and mobile usability.</p></section><section class="audit-panel"><h2>Render-blocking CSS and JavaScript</h2><p>Third, the Contact/Hours of Operation page should address render-blocking CSS and JavaScript, as Lighthouse estimated potential mobile savings of approximately 1.8 seconds, helping visitors find hours and contact information faster.</p></section><section class="audit-panel"><h2>Caching</h2><p>Finally, all four pages should use more efficient caching for static resources, including images, stylesheets, and scripts. Lighthouse identified potential cache-related savings of approximately 1.7 to 2.2 MiB, which could make repeat visits faster.</p></section></main>
+
+    <footer>
+      <a class="brand" href="index.html" aria-label="PerfectGames home">
+        <div class="logo-mark">PG</div>
+        <div class="brand-name">PerfectGames</div>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ads.html">Ads</a>
+        <a href="index.html#support">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
