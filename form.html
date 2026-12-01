@@ -27,6 +27,7 @@ html,body{margin:0;padding:0;background:#fff;font-family:Arial,Helvetica,sans-se
 .brand-link{position:absolute;left:1.5%;top:1.5%;width:27.5%;height:11%}
 .status{position:absolute;left:50%;top:82%;transform:translateX(-50%);font-size:12px;color:#171717;background:#fff;padding:4px 8px;border-radius:4px;display:none;line-height:normal}
 @media(max-width:600px){.field{font-size:10px;padding:0 5px}.status{font-size:10px}.nav-link{font-size:clamp(9px,1.8vw,12px)}}
+.navigation .nav-link[aria-current="page"]{color:#ed171d}
 </style>
 </head>
 <body>
@@ -36,7 +37,7 @@ html,body{margin:0;padding:0;background:#fff;font-family:Arial,Helvetica,sans-se
 <nav class="navigation" aria-label="Main navigation">
 <a class="nav-link home" href="index.html" aria-label="Home">Home</a>
 <a class="nav-link ads" href="ads.html" aria-label="Ads">Ads</a>
-<a class="nav-link form" href="form.html" aria-label="Form">Form</a>
+<a class="nav-link form" aria-current="page" href="form.html" aria-label="Form">Form</a>
 <a class="nav-link email-label" href="email.html" aria-label="Email">Email</a>
 </nav>
 <a class="book-link" href="#name" aria-label="Book now"></a>
