@@ -27,7 +27,7 @@ html,body{margin:0;padding:0;background:#fff;font-family:Arial,Helvetica,sans-se
 .form{left:52.2%;width:5.9%}
 .email-tab{left:58.2%;width:5.2%;background:transparent;border:0;outline:0;box-shadow:none}
 .email-tab:hover,.email-tab:focus-visible{background:transparent;outline:2px solid rgba(0,0,0,.35);outline-offset:1px}
-.news{left:64.2%;width:4.4%}
+.news{left:64.2%;width:4.4%;display:flex;align-items:center;justify-content:center;background:#d6d7d6;color:#171717;font-family:Arial,Helvetica,sans-serif;font-size:clamp(10px,.9vw,14px);font-weight:400;line-height:1;text-decoration:none}
 
 .book-link{position:absolute;right:1.1%;top:4.7%;width:10%;height:5.4%;border-radius:999px}
 .brand-link{position:absolute;left:1.5%;top:1.5%;width:27.5%;height:11%}
@@ -44,7 +44,7 @@ html,body{margin:0;padding:0;background:#fff;font-family:Arial,Helvetica,sans-se
 <a class="nav-link form" href="form.html" aria-label="Form"></a>
 <a class="nav-link email-tab" href="email.html" aria-label="Email"></a>
 <div class="hide-community" aria-hidden="true"></div>
-<a class="nav-link news" href="#" aria-label="News"></a>
+<a class="nav-link news" href="email.html" aria-label="Email">Email</a>
 
 <a class="book-link" href="#name" aria-label="Book now"></a>
 <form id="bookingForm" onsubmit="event.preventDefault(); const status=document.getElementById('status'); status.style.display='block'; status.textContent='Your details are filled in, but this page is not connected to a reservation system yet.';">
