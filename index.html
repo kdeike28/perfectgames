@@ -52,7 +52,8 @@
       .thumb.one { background: linear-gradient(135deg, #f7d4d7, #d71920); }
       .thumb.two { background: linear-gradient(135deg, #d4d4d4, #444); }
       .thumb.three { background: linear-gradient(135deg, #f7d4d7, #8a0d14); }
-      .thumb.four { background: url("kwin-team.webp") center center / cover no-repeat; }
+      .thumb.four { height: 170px; background: #eee; overflow: hidden; }
+      .thumb.four img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
       .game-info { padding: 18px 14px 16px; }
       .game-info h3 { margin: 0 0 8px; font-size: 1.45rem; letter-spacing: -0.05em; }
       .game-info p { margin: 0 0 14px; color: var(--muted); line-height: 1.45; }
@@ -91,7 +92,7 @@
           <article class="game-item"><div class="thumb one"></div><div class="game-info"><h3>Lindsay M.</h3><p>Team Member</p></div></article>
           <article class="game-item"><div class="thumb two"></div><div class="game-info"><h3>Grace D.</h3><p>Team Member</p></div></article>
           <article class="game-item"><div class="thumb three"></div><div class="game-info"><h3>Azra C.</h3><p>Team Member</p></div></article>
-          <article class="game-item"><div class="thumb four"></div><div class="game-info"><h3>Kwin D.</h3><p>Team Member</p></div></article>
+          <article class="game-item"><div class="thumb four"><img src="kwin-team.webp" alt="Kwin D." /></div><div class="game-info"><h3>Kwin D.</h3><p>Team Member</p></div></article>
         </div></section>
         <aside class="sidebar"><div class="side-card"><h3>Trending</h3><ul class="trend-list"><li><span>Co-op nights</span><span>18</span></li><li><span>Esports week</span><span>12</span></li><li><span>Retro nights</span><span>9</span></li></ul></div><div class="side-card"><h3>Newsletter</h3><div class="newsletter"><input type="email" placeholder="Email address" aria-label="Email address" /><button type="button">Join now</button></div></div></aside>
       </main>
